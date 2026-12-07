@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikkah · Taj Muhammad Mahar</title>
+<meta name="description" content="Nikkah ceremony of Taj Muhammad Mahar · Saturday, 26 December 2026 · 4:00 PM · Monarch, Hala Naka, Hyderabad">
+<meta property="og:title" content="Nikkah · Taj Muhammad Mahar">
+<meta property="og:description" content="Saturday, 26 December 2026 · 4:00 PM · Monarch, Hala Naka, Hyderabad">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06251d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Cinzel:wght@400;600&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --em-950:#041a14;
+    --em-900:#06251d;
+    --em-800:#0b3a2d;
+    --em-700:#0f4d3b;
+    --em-600:#15624b;
+    --gold:#d6b25e;
+    --gold-light:#f1dc9b;
+    --gold-deep:#a8822e;
+    --ivory:#fbf5e6;
+    --ivory-2:#f3e8cc;
+    --rose:#c9757e;
+    --ink:#0b3a2d;
+    --script:'Great Vibes', cursive;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --caps:'Cinzel', 'Cormorant Garamond', serif;
+    --arabic:'Amiri', serif;
+    --urdu:'Noto Nastaliq Urdu', 'Amiri', serif;
+    --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23d6b25e' stroke-opacity='0.08' stroke-width='1'%3E%3Crect x='28' y='28' width='28' height='28'/%3E%3Crect x='28' y='28' width='28' height='28' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='6'/%3E%3Cpath d='M0 0L13 13M84 0L71 13M0 84L13 71M84 84L71 71'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    color:var(--ivory);
+    background:
+      var(--pattern),
+      radial-gradient(ellipse 120% 70% at 50% 0%, var(--em-700) 0%, var(--em-900) 55%, var(--em-950) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.locked{overflow:hidden;height:100vh}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+
+  .gold-text{
+    background:linear-gradient(100deg,var(--gold-deep) 0%,var(--gold-light) 35%,var(--gold) 55%,var(--gold-light) 75%,var(--gold-deep) 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+
+  .bismillah{font-family:var(--arabic);font-size:clamp(1.5rem,5vw,2rem);color:var(--gold-light);direction:rtl;line-height:1.6}
+  .kicker{font-family:var(--caps);letter-spacing:.32em;font-size:clamp(.62rem,2.2vw,.78rem);text-transform:uppercase;color:var(--gold)}
+  .script{font-family:var(--script);font-weight:400;line-height:1.05}
+
+  /* ---------- Ornamental divider ---------- */
+  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1.4rem auto;width:min(80%,320px);color:var(--gold)}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .divider svg{width:22px;height:22px;flex:none}
+
+  /* =========================================================
+     INTRO / ENVELOPE
+     ========================================================= */
+  #intro{
+    position:fixed;inset:0;z-index:40;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(.6rem,2vh,1.2rem);
+    padding:2rem 1rem;text-align:center;
+    background:
+      var(--pattern),
+      radial-gradient(ellipse 90% 60% at 50% 45%, var(--em-700) 0%, var(--em-900) 60%, var(--em-950) 100%);
+    transition:opacity 1s ease, visibility 1s;
+  }
+  #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+  #intro .frame{position:absolute;inset:14px;border:1px solid rgba(214,178,94,.35);pointer-events:none}
+  #intro .frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(214,178,94,.15)}
+  .intro-head{opacity:0;animation:rise 1.2s ease .2s forwards}
+  .intro-head .script{font-size:clamp(2.6rem,10vw,4rem);margin:.15rem 0}
+  .intro-head .of{font-style:italic;color:var(--ivory-2);opacity:.85;font-size:1.05rem}
+  .intro-name{font-size:clamp(2.2rem,8.5vw,3.4rem)!important}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  .envelope{
+    position:relative;width:min(80vw,340px);aspect-ratio:1.45;margin-top:clamp(.8rem,3vh,1.8rem);
+    perspective:1200px;opacity:0;animation:rise 1.2s ease .7s forwards;
+  }
+  .env-back{position:absolute;inset:0;border-radius:6px;
+    background:linear-gradient(160deg,#0e4636,#082c22);
+    border:1px solid rgba(214,178,94,.55);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.2) inset}
+  .letter{
+    position:absolute;left:7%;right:7%;top:7%;height:86%;z-index:1;
+    background:linear-gradient(var(--ivory),var(--ivory-2));border-radius:3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;
+    color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25);
+    transition:transform 1.1s cubic-bezier(.2,.8,.2,1) 1.15s;
+  }
+  .letter::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:2px}
+  .letter .script{font-size:2rem;color:var(--em-700)}
+  .letter small{font-family:var(--caps);letter-spacing:.25em;font-size:.6rem;color:var(--gold-deep)}
+  .env-front{position:absolute;inset:0;z-index:2;border-radius:6px;overflow:hidden;
+    clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);
+    background:linear-gradient(170deg,#12573f 0%,#0b3d2f 60%,#09342a 100%)}
+  .env-front svg,.flap svg{position:absolute;inset:0;width:100%;height:100%}
+  .flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:3;
+    transform-origin:top center;transform-style:preserve-3d;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    background:linear-gradient(180deg,#145c45,#0c4132);
+    transition:transform .9s cubic-bezier(.5,0,.3,1) .45s, z-index 0s linear .9s}
+  .seal{
+    position:absolute;left:50%;top:56%;z-index:4;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff3c4 0%,var(--gold-light) 18%,var(--gold) 48%,var(--gold-deep) 85%,#7b5d1e 100%);
+    box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 4px rgba(214,178,94,.25),0 0 30px rgba(241,220,155,.35);
+    display:flex;align-items:center;justify-content:center;
+    animation:pulse 2.4s ease-in-out infinite;
+    transition:transform .45s ease, opacity .45s ease;
+  }
+  .seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(90,64,16,.55)}
+  .seal span{font-family:var(--script);font-size:2.1rem;color:#5c4512;text-shadow:0 1px 0 rgba(255,240,190,.6);margin-top:4px}
+  .seal:focus-visible{outline:2px solid var(--gold-light);outline-offset:6px}
+  @keyframes pulse{0%,100%{box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 4px rgba(214,178,94,.25),0 0 24px rgba(241,220,155,.25)}50%{box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 10px rgba(214,178,94,.08),0 0 44px rgba(241,220,155,.55)}}
+  .tap-hint{font-family:var(--caps);letter-spacing:.3em;font-size:.68rem;color:var(--gold);opacity:0;animation:rise 1s ease 1.4s forwards, blink 2.4s ease-in-out 2.4s infinite;margin-top:.8rem}
+  @keyframes blink{50%{opacity:.35}}
+
+  .envelope.open .seal{transform:scale(1.25) rotate(-25deg);opacity:0;animation:none}
+  .envelope.open .flap{transform:rotateX(180deg);z-index:0}
+  .envelope.open .letter{transform:translateY(-58%)}
+
+  /* =========================================================
+     MAIN
+     ========================================================= */
+  main{position:relative;z-index:1}
+  section{padding:clamp(3.5rem,10vh,6rem) 1.25rem;text-align:center;position:relative}
+
+  .lights{position:absolute;top:0;left:0;width:100%;height:90px;pointer-events:none;z-index:2}
+  .lights circle{animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{50%{opacity:.35}}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:5.5rem}
+  .arch{
+    position:relative;width:min(92vw,520px);padding:clamp(3rem,9vw,4.5rem) clamp(1.2rem,5vw,2.6rem) clamp(2.2rem,6vw,3rem);
+    border:1.5px solid rgba(214,178,94,.7);border-radius:260px 260px 14px 14px;
+    background:linear-gradient(180deg,rgba(15,77,59,.85),rgba(6,37,29,.92));
+    box-shadow:0 0 0 7px rgba(214,178,94,.08),0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 60px rgba(0,0,0,.25);
+  }
+  .arch::before{content:"";position:absolute;inset:9px;border:1px solid rgba(214,178,94,.28);border-radius:250px 250px 8px 8px;pointer-events:none}
+  .hosts{font-family:var(--caps);font-size:clamp(1rem,3.6vw,1.25rem);letter-spacing:.08em;color:var(--gold-light);margin-top:.9rem}
+  .request{font-style:italic;font-size:clamp(1.05rem,3.6vw,1.22rem);color:var(--ivory-2);line-height:1.6;margin:.5rem 0 .2rem}
+  .groom{font-size:clamp(3rem,13vw,4.9rem);margin:.5rem 0 .1rem}
+  .relation{font-family:var(--caps);font-size:.72rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+  .with{font-family:var(--script);font-size:2.2rem;color:var(--gold);margin:.6rem 0 .1rem}
+  .bride{font-family:var(--caps);font-size:clamp(1.05rem,4vw,1.35rem);letter-spacing:.06em;color:var(--ivory);margin-top:.35rem}
+  .bride em{display:block;font-family:var(--serif);font-style:italic;letter-spacing:0;font-size:1.05rem;color:var(--ivory-2);opacity:.85;margin-bottom:.2rem}
+  .date-strip{display:flex;align-items:center;justify-content:center;gap:clamp(.6rem,3vw,1.2rem);margin-top:1.6rem;font-family:var(--caps);color:var(--gold-light)}
+  .date-strip .side{font-size:clamp(.66rem,2.4vw,.8rem);letter-spacing:.22em;padding:.45rem 0;border-top:1px solid rgba(214,178,94,.6);border-bottom:1px solid rgba(214,178,94,.6);min-width:5.5rem}
+  .date-strip .day{font-size:clamp(2.4rem,9vw,3.2rem);line-height:1;font-weight:600}
+  .venue-line{margin-top:1rem;font-style:italic;color:var(--ivory-2);font-size:1.08rem}
+  .scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;margin-top:1.8rem;font-family:var(--caps);font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-decoration:none}
+  .scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* Verse */
+  .verse .ar{font-family:var(--arabic);direction:rtl;font-size:clamp(1.35rem,4.8vw,1.9rem);line-height:2.1;color:var(--gold-light);max-width:640px;margin:0 auto}
+  .verse .tr{font-style:italic;font-size:clamp(1.05rem,3.6vw,1.25rem);line-height:1.7;color:var(--ivory-2);max-width:560px;margin:1rem auto 0}
+  .verse .ref{font-family:var(--caps);font-size:.7rem;letter-spacing:.25em;color:var(--gold);margin-top:.9rem}
+
+  /* Event card */
+  .card{
+    position:relative;width:min(92vw,460px);margin:1.6rem auto 0;
+    background:linear-gradient(180deg,var(--ivory),var(--ivory-2));color:var(--ink);
+    border-radius:10px;padding:2.6rem 1.6rem 2rem;
+    box-shadow:0 30px 70px -25px rgba(0,0,0,.85);
+  }
+  .card::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:6px;pointer-events:none}
+  .card::after{content:"";position:absolute;inset:13px;border:1px solid rgba(168,130,46,.35);border-radius:4px;pointer-events:none}
+  .corner{position:absolute;width:34px;height:34px;color:var(--gold-deep)}
+  .corner.tl{top:4px;left:4px}.corner.tr{top:4px;right:4px;transform:scaleX(-1)}
+  .corner.bl{bottom:4px;left:4px;transform:scaleY(-1)}.corner.br{bottom:4px;right:4px;transform:scale(-1)}
+  .card .urdu{font-family:var(--urdu);font-size:1.9rem;color:var(--gold-deep);line-height:2.2;direction:rtl}
+  .card h2{font-family:var(--script);font-weight:400;font-size:3.4rem;color:var(--em-700);line-height:1;margin-top:-.2rem}
+  .card .sub{font-family:var(--caps);font-size:.68rem;letter-spacing:.3em;color:var(--gold-deep);margin-top:.4rem}
+  .details{display:grid;gap:1rem;margin:1.6rem 0 1.4rem;text-align:center}
+  .details .label{font-family:var(--caps);font-size:.64rem;letter-spacing:.3em;color:var(--gold-deep)}
+  .details .value{font-size:1.25rem;font-weight:600;color:var(--em-800);margin-top:.15rem}
+  .details .value small{display:block;font-weight:400;font-style:italic;font-size:1rem;color:#3d5a50}
+  .card .note{font-style:italic;color:#3d5a50;font-size:1.02rem;margin-bottom:1.3rem}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.15rem;border-radius:999px;text-decoration:none;
+    font-family:var(--caps);font-size:.68rem;letter-spacing:.16em;
+    background:linear-gradient(135deg,var(--em-600),var(--em-800));color:var(--gold-light);
+    border:1px solid var(--gold);box-shadow:0 6px 16px -8px rgba(0,0,0,.6);transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(0,0,0,.6)}
+  .btn{font-size:.74rem;font-weight:600;color:#fbefc8}
+  .btn.ghost{background:linear-gradient(135deg,#f1dc9b,#d6b25e);color:#06251d;border-color:#a8822e;text-shadow:none}
+  .btn svg{width:15px;height:15px}
+
+  /* Location */
+  .pin{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:var(--gold-light);border:1px solid rgba(214,178,94,.7);background:radial-gradient(circle,rgba(21,98,75,.9),rgba(6,37,29,.95));
+    box-shadow:0 0 0 6px rgba(214,178,94,.08)}
+  .pin svg{width:30px;height:30px}
+  .venue-name{font-family:var(--caps);font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.1em;margin-top:.4rem}
+  .venue-area{font-style:italic;font-size:1.2rem;color:var(--ivory-2)}
+  .venue-hint{font-style:italic;color:var(--ivory-2);opacity:.85;margin:1rem 0 1.2rem}
+
+  /* Picture inside the Nikkah card */
+  .card-art{display:block;width:min(100%,300px);margin:-.6rem auto .3rem}
+  .card-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(11,58,45,.25))}
+
+  /* Countdown */
+  .count{display:flex;justify-content:center;gap:clamp(.5rem,2.5vw,1rem);margin-top:1.5rem;flex-wrap:wrap}
+  .count .box{width:clamp(4.2rem,19vw,5.6rem);padding:.9rem 0 .7rem;border:1px solid rgba(214,178,94,.55);border-radius:10px;background:linear-gradient(180deg,rgba(21,98,75,.45),rgba(6,37,29,.7))}
+  .count .num{font-family:var(--caps);font-size:clamp(1.7rem,7vw,2.4rem);font-weight:600;color:var(--gold-light);line-height:1;font-variant-numeric:tabular-nums}
+  .count .unit{font-family:var(--caps);font-size:.58rem;letter-spacing:.25em;color:var(--gold);margin-top:.45rem}
+  .count-done{font-family:var(--script);font-size:2.6rem;margin-top:1.2rem}
+
+  /* Dua */
+  .dua .ar{font-family:var(--arabic);direction:rtl;font-size:clamp(1.3rem,4.6vw,1.75rem);line-height:2;color:var(--gold-light)}
+  .dua .tr{font-style:italic;font-size:1.12rem;color:var(--ivory-2);max-width:520px;margin:.6rem auto 0;line-height:1.7}
+
+  /* Footer */
+  footer{padding:3rem 1.25rem 5rem;text-align:center}
+  footer .script{font-size:clamp(2.6rem,10vw,3.6rem)}
+  footer p{font-style:italic;color:var(--ivory-2);font-size:1.1rem}
+  footer .hosted{font-family:var(--caps);letter-spacing:.1em;color:var(--gold-light);font-size:1.1rem;margin:.4rem 0 1.6rem}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Music toggle */
+  #music{
+    position:fixed;top:14px;right:14px;z-index:30;display:none;align-items:center;gap:.5rem;
+    padding:.5rem .85rem;border-radius:999px;border:1px solid rgba(214,178,94,.6);
+    background:rgba(6,37,29,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    font-family:var(--caps);font-size:.6rem;letter-spacing:.2em;color:var(--gold-light);
+  }
+  #music.show{display:inline-flex}
+  .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+  .eq i{width:2px;background:var(--gold-light);height:30%;border-radius:1px}
+  #music.playing .eq i{animation:eq 1s ease-in-out infinite}
+  #music.playing .eq i:nth-child(2){animation-delay:.2s}
+  #music.playing .eq i:nth-child(3){animation-delay:.4s}
+  #music.playing .eq i:nth-child(4){animation-delay:.1s}
+  @keyframes eq{0%,100%{height:25%}50%{height:100%}}
+
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+  #fx.behind{z-index:0}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;transition-delay:0s!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="locked">
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ================= INTRO ================= -->
+<div id="intro" role="dialog" aria-label="Wedding invitation envelope">
+  <div class="frame"></div>
+  <div class="intro-head">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="kicker" style="margin-top:.8rem">You are warmly invited to the</div>
+    <div class="script gold-text">Nikkah</div>
+    <div class="of">of</div>
+    <div class="script gold-text intro-name">Taj Muhammad Mahar</div>
+  </div>
+
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="letter">
+      <small>Nikkah</small>
+      <div class="script">Taj Muhammad</div>
+      <small>26 · XII · 2026</small>
+    </div>
+    <div class="env-front">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,0 50,54 100,0" fill="none" stroke="#d6b25e" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+        <rect x="0" y="0" width="100" height="100" fill="none" stroke="#d6b25e" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <div class="flap">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,0 50,100 100,0" fill="none" stroke="#d6b25e" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <button class="seal" id="seal" aria-label="Open the Nikkah invitation of Taj Muhammad Mahar"><span>TM</span></button>
+  </div>
+  <div class="tap-hint">Tap the seal to open</div>
+</div>
+
+<button id="music" aria-label="Turn music off" aria-pressed="true">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="musicLabel">Music on</span>
+</button>
+
+<!-- ================= MAIN ================= -->
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <svg class="lights" id="lights" aria-hidden="true"></svg>
+    <div class="arch reveal">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="kicker" style="margin-top:.6rem">With the blessings of Allah Almighty</div>
+      <div class="hosts">The Family of Late Ghous Bux Mahar</div>
+      <p class="request">request the honour of your presence<br>at the Nikkah ceremony of</p>
+
+      <h1 class="script groom gold-text">Taj Muhammad Mahar</h1>
+      <div class="relation">S/O Late Ghous Bux Mahar</div>
+
+      <div class="with">with</div>
+      <div class="bride"><em>the daughter of</em>Mr. Riaz Ahmed Mahar</div>
+
+      <div class="date-strip">
+        <div class="side">SATURDAY</div>
+        <div><div class="day">26</div><div class="kicker" style="letter-spacing:.2em">Dec 2026</div></div>
+        <div class="side">4:00 PM</div>
+      </div>
+      <div class="venue-line">Monarch · Hala Naka · Hyderabad</div>
+
+      <a class="scroll-cue" href="#verse">Scroll<i></i></a>
+    </div>
+  </section>
+
+  <!-- Verse -->
+  <section class="verse" id="verse">
+    <div class="reveal">
+      <div class="kicker">From the Holy Qur'an</div>
+      <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z" opacity=".9"/></svg></div>
+      <p class="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <p class="tr">“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquillity in them; and He placed between you love and mercy.”</p>
+      <div class="ref">Surah Ar-Rum · 30:21</div>
+    </div>
+  </section>
+
+  <!-- Event -->
+  <section id="event">
+    <div class="kicker reveal">The Ceremony</div>
+    <div class="card reveal">
+      <svg class="corner tl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 30V4h26"/><path d="M9 22V9h13"/><circle cx="4" cy="4" r="2.5" fill="currentColor"/><path d="M14 14c4 0 6 2 6 6"/></svg>
+      <svg class="corner tr" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 30V4h26"/><path d="M9 22V9h13"/><circle cx="4" cy="4" r="2.5" fill="currentColor"/><path d="M14 14c4 0 6 2 6 6"/></svg>
+      <svg class="corner bl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 30V4h26"/><path d="M9 22V9h13"/><circle cx="4" cy="4" r="2.5" fill="currentColor"/><path d="M14 14c4 0 6 2 6 6"/></svg>
+      <svg class="corner br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 30V4h26"/><path d="M9 22V9h13"/><circle cx="4" cy="4" r="2.5" fill="currentColor"/><path d="M14 14c4 0 6 2 6 6"/></svg>
+
+      <figure class="card-art">
+        <svg viewBox="0 0 320 212" role="img" aria-label="A mosque at dusk under a crescent moon, with hanging lanterns">
+          <defs>
+            <linearGradient id="artSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b3a2d"/>
+              <stop offset=".5" stop-color="#1a6650"/>
+              <stop offset=".82" stop-color="#c9a24f"/>
+              <stop offset="1" stop-color="#f1dc9b"/>
+            </linearGradient>
+            <linearGradient id="artGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f1dc9b"/><stop offset=".5" stop-color="#d6b25e"/><stop offset="1" stop-color="#a8822e"/>
+            </linearGradient>
+            <radialGradient id="artGlow">
+              <stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="artArch"><path d="M30 206 V100 Q30 26 160 10 Q290 26 290 100 V206 Z"/></clipPath>
+            <mask id="artMoon"><circle cx="96" cy="62" r="15" fill="#fff"/><circle cx="103" cy="56" r="13" fill="#000"/></mask>
+          </defs>
+          <g clip-path="url(#artArch)">
+            <rect width="320" height="212" fill="url(#artSky)"/>
+            <g fill="#fbf5e6">
+              <circle cx="70" cy="110" r="1.1" opacity=".7"/><circle cx="130" cy="40" r="1.3" opacity=".9"/>
+              <circle cx="210" cy="36" r="1" opacity=".8"/><circle cx="250" cy="70" r="1.4" opacity=".9"/>
+              <circle cx="232" cy="100" r="1" opacity=".6"/><circle cx="185" cy="58" r=".9" opacity=".7"/>
+              <circle cx="60" cy="80" r=".9" opacity=".6"/><circle cx="270" cy="120" r="1" opacity=".5"/>
+            </g>
+            <circle cx="96" cy="62" r="15" fill="url(#artGold)" mask="url(#artMoon)"/>
+            <circle cx="160" cy="160" r="95" fill="url(#artGlow)" opacity=".35"/>
+            <!-- hanging lanterns -->
+            <g stroke="#d6b25e" stroke-width=".8"><line x1="124" y1="0" x2="124" y2="34"/><line x1="196" y1="0" x2="196" y2="40"/></g>
+            <circle cx="124" cy="40" r="9" fill="url(#artGlow)" opacity=".7"/>
+            <circle cx="196" cy="46" r="9" fill="url(#artGlow)" opacity=".7"/>
+            <path d="M119 34 h10 l-1.5 11 h-7 Z" fill="url(#artGold)"/>
+            <path d="M191 40 h10 l-1.5 11 h-7 Z" fill="url(#artGold)"/>
+            <!-- mosque -->
+            <g fill="#082c22" stroke="url(#artGold)" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M58 206 V92 H70 V206 Z"/><rect x="55" y="112" width="18" height="5"/><path d="M58 92 L64 70 L70 92 Z"/>
+              <path d="M250 206 V92 H262 V206 Z"/><rect x="247" y="112" width="18" height="5"/><path d="M250 92 L256 70 L262 92 Z"/>
+              <rect x="78" y="150" width="54" height="56"/><rect x="188" y="150" width="54" height="56"/>
+              <path d="M84 150 Q84 124 105 118 Q126 124 126 150 Z"/><path d="M194 150 Q194 124 215 118 Q236 124 236 150 Z"/>
+              <rect x="118" y="132" width="84" height="74"/>
+              <path d="M122 132 Q118 92 160 74 Q202 92 198 132 Z"/>
+              <rect x="122" y="128" width="76" height="6"/>
+            </g>
+            <g stroke="url(#artGold)" stroke-width="1.2">
+              <line x1="64" y1="70" x2="64" y2="61"/><line x1="256" y1="70" x2="256" y2="61"/>
+              <line x1="160" y1="74" x2="160" y2="60"/><line x1="105" y1="118" x2="105" y2="110"/><line x1="215" y1="118" x2="215" y2="110"/>
+            </g>
+            <circle cx="160" cy="56" r="3.2" fill="url(#artGold)"/>
+            <!-- lit door and windows -->
+            <g fill="url(#artGold)">
+              <path d="M148 206 V176 Q148 162 160 158 Q172 162 172 176 V206 Z" opacity=".9"/>
+              <path d="M128 190 V172 Q128 165 133 163 Q138 165 138 172 V190 Z" opacity=".75"/>
+              <path d="M182 190 V172 Q182 165 187 163 Q192 165 192 172 V190 Z" opacity=".75"/>
+              <path d="M88 196 V180 Q88 172 93 170 Q98 172 98 180 V196 Z" opacity=".7"/>
+              <path d="M112 196 V180 Q112 172 117 170 Q122 172 122 180 V196 Z" opacity=".7"/>
+              <path d="M198 196 V180 Q198 172 203 170 Q208 172 208 180 V196 Z" opacity=".7"/>
+              <path d="M222 196 V180 Q222 172 227 170 Q232 172 232 180 V196 Z" opacity=".7"/>
+            </g>
+            <rect x="0" y="204" width="320" height="8" fill="#082c22"/>
+          </g>
+          <path d="M30 206 V100 Q30 26 160 10 Q290 26 290 100 V206" fill="none" stroke="url(#artGold)" stroke-width="3"/>
+          <path d="M38 206 V101 Q38 34 160 19 Q282 34 282 101 V206" fill="none" stroke="#d6b25e" stroke-opacity=".55" stroke-width="1"/>
+          <line x1="20" y1="206" x2="300" y2="206" stroke="url(#artGold)" stroke-width="2"/>
+          <g fill="#a8822e"><circle cx="20" cy="206" r="3"/><circle cx="300" cy="206" r="3"/></g>
+        </svg>
+      </figure>
+      <div class="urdu">نکاح</div>
+      <h2>Nikkah</h2>
+      <div class="sub">A Sacred Union</div>
+
+      <div class="details">
+        <div><div class="label">Date</div><div class="value">Saturday, 26 December 2026</div></div>
+        <div><div class="label">Time</div><div class="value">4:00 PM</div></div>
+        <div><div class="label">Venue</div><div class="value">Monarch<small>Hala Naka, Hyderabad</small></div></div>
+      </div>
+      <p class="note">Hosted by the Family of Late Ghous Bux Mahar</p>
+      <div class="btn-row">
+        <a class="btn" href="#location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Location
+        </a>
+        <a class="btn ghost" id="calBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Add to Calendar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section id="location">
+    <div class="reveal">
+      <div class="pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      </div>
+      <div class="kicker">The Venue</div>
+      <div class="venue-name gold-text">Monarch</div>
+      <div class="venue-area">Hala Naka, Hyderabad</div>
+      <p class="venue-hint">Tap below to open the location in Google Maps</p>
+      <div class="btn-row">
+        <a class="btn" id="mapsBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Open in Google Maps
+        </a>
+        <a class="btn ghost" id="dirBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+          Get Directions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section id="countdown">
+    <div class="reveal">
+      <div class="kicker">Counting the moments until the</div>
+      <div class="script gold-text" style="font-size:clamp(3rem,12vw,4.2rem);margin-top:.3rem">Nikkah</div>
+      <div class="count" id="count">
+        <div class="box"><div class="num" id="cd-d">00</div><div class="unit">Days</div></div>
+        <div class="box"><div class="num" id="cd-h">00</div><div class="unit">Hours</div></div>
+        <div class="box"><div class="num" id="cd-m">00</div><div class="unit">Minutes</div></div>
+        <div class="box"><div class="num" id="cd-s">00</div><div class="unit">Seconds</div></div>
+      </div>
+      <div class="count-done gold-text" id="countDone" hidden>Nikkah Mubarak!</div>
+      <p class="venue-line" style="margin-top:1.2rem">Saturday, 26 December 2026 · 4:00 PM</p>
+    </div>
+  </section>
+
+  <!-- Dua -->
+  <section class="dua">
+    <div class="reveal">
+      <div class="kicker">A prayer for the couple</div>
+      <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-2 3-6 4-6 9a6 6 0 0012 0c0-5-4-6-6-9z" opacity=".9"/></svg></div>
+      <p class="ar">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="tr">“May Allah bless you, shower His blessings upon you, and unite you both in goodness.”</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="reveal">
+      <p>Your presence and prayers will be our greatest honour</p>
+      <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0112 6a5.2 5.2 0 019.3 6c-2.3 4.6-9.3 9-9.3 9z" opacity=".9"/></svg></div>
+      <div class="kicker">Awaiting you with love</div>
+      <div class="hosted">The Family of Late Ghous Bux Mahar</div>
+      <div class="script gold-text">Taj Muhammad Mahar</div>
+      <p style="margin-top:.4rem">Saturday · 26 December 2026</p>
+      <div class="btn-row" style="margin-top:1.8rem">
+        <button class="btn ghost" id="replay">Replay ↺</button>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* =========================================================
+   EVENT DETAILS — edit here if anything changes
+   ========================================================= */
+const EVENT = {
+  title: 'Nikkah of Taj Muhammad Mahar',
+  // 26 Dec 2026, 4:00 PM Pakistan time (UTC+5) = 11:00 UTC
+  startUTC: Date.UTC(2026, 11, 26, 11, 0, 0),
+  endUTC:   Date.UTC(2026, 11, 26, 14, 0, 0),
+  venue: 'Monarch, Hala Naka, Hyderabad',
+  lat: 25.445611,   // 25°26'44.2"N
+  lng: 68.383889    // 68°23'02.0"E
+};
+// Optional: put an MP3 next to this file and write its name here, e.g. 'music.mp3'.
+// Leave empty to use the built-in soft instrumental.
+const MUSIC_FILE = '';
+
+/* ---------- Links ---------- */
+(function setupLinks(){
+  const ll = EVENT.lat + ',' + EVENT.lng;
+  document.getElementById('mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + ll;
+  document.getElementById('dirBtn').href  = 'https://www.google.com/maps/dir/?api=1&destination=' + ll;
+  const fmt = t => new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(EVENT.title)
+    + '&dates=' + fmt(EVENT.startUTC) + '/' + fmt(EVENT.endUTC)
+    + '&location=' + encodeURIComponent(EVENT.venue)
+    + '&details=' + encodeURIComponent('Nikkah ceremony of Taj Muhammad Mahar. Hosted by the Family of Late Ghous Bux Mahar.\nMap: https://www.google.com/maps/search/?api=1&query=' + ll);
+  document.getElementById('calBtn').href = cal;
+})();
+
+/* ---------- Fairy lights ---------- */
+(function lights(){
+  const svg = document.getElementById('lights');
+  const draw = () => {
+    const w = svg.clientWidth || window.innerWidth, h = 90, n = Math.max(10, Math.round(w / 42));
+    let path = '', bulbs = '';
+    const sag = 34;
+    for (let seg = 0; seg < 2; seg++) {
+      const x0 = seg * w / 2, x1 = x0 + w / 2;
+      path += `<path d="M${x0},4 Q${(x0+x1)/2},${4+sag*2} ${x1},4" fill="none" stroke="#d6b25e" stroke-opacity=".45" stroke-width="1"/>`;
+      for (let i = 1; i < n / 2; i++) {
+        const t = i / (n / 2);
+        const x = x0 + (x1 - x0) * t;
+        const y = (1-t)*(1-t)*4 + 2*(1-t)*t*(4+sag*2) + t*t*4;
+        const c = i % 3 === 0 ? '#fff1c1' : (i % 3 === 1 ? '#f1dc9b' : '#ffd98a');
+        bulbs += `<circle cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="3" fill="${c}" style="filter:drop-shadow(0 0 5px ${c});animation-delay:${(Math.random()*2.6).toFixed(2)}s"/>`;
+      }
+    }
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = path + bulbs;
+  };
+  draw();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+})();
+
+/* ---------- Countdown ---------- */
+(function countdown(){
+  const pad = n => String(n).padStart(2, '0');
+  const els = ['d','h','m','s'].map(k => document.getElementById('cd-' + k));
+  const tick = () => {
+    let diff = EVENT.startUTC - Date.now();
+    if (diff <= 0) {
+      document.getElementById('count').hidden = true;
+      document.getElementById('countDone').hidden = false;
+      return;
+    }
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    [d, h, m, s].forEach((v, i) => els[i].textContent = pad(v));
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  };
+  tick();
+})();
+
+/* ---------- Scroll reveal ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* =========================================================
+   SOFT MUSIC — a gentle instrumental generated in the browser
+   (pads + music-box arpeggio + a slow melody, with reverb)
+   ========================================================= */
+class SoftMusic {
+  constructor(){ this.ctx = null; this.timer = null; this.playing = false; this.step = 0; }
+  init(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    const ctx = this.ctx = new AC();
+    this.master = ctx.createGain(); this.master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 3;
+    this.master.connect(comp).connect(ctx.destination);
+
+    this.bus = ctx.createGain();
+    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 5200;
+    this.bus.connect(tone);
+    const dry = ctx.createGain(); dry.gain.value = 0.7;
+    const wet = ctx.createGain(); wet.gain.value = 0.6;
+    const verb = ctx.createConvolver(); verb.buffer = this.impulse(3.4, 2.6);
+    tone.connect(dry).connect(this.master);
+    tone.connect(verb).connect(wet).connect(this.master);
+
+    this.beat = 0.82;                 // seconds per beat (~73 bpm)
+    this.eighth = this.beat / 2;
+    const C = (bass, pad, arp) => ({ bass, pad, arp });
+    this.chords = [
+      C(50, [62,66,69,73], [74,78,81,76]),   // Dmaj7
+      C(47, [59,62,66,69], [71,74,78,81]),   // Bm7
+      C(43, [55,59,62,66], [67,71,74,79]),   // Gmaj7
+      C(45, [57,61,64,71], [69,73,76,81])    // A(add9)
+    ];
+    // melody events: [eighth position in 32-step loop, midi note, beats]
+    this.phrases = [
+      [[0,69,1.5],[3,66,.5],[4,64,1],[6,62,1],[8,66,1.5],[11,62,.5],[12,59,2],[16,62,1],[18,64,1],[20,66,1],[22,67,1],[24,64,3]],
+      [[0,66,1],[2,69,1],[4,74,1.5],[7,71,.5],[8,69,1.5],[11,66,.5],[12,62,2],[16,71,1],[18,69,1],[20,66,1],[22,62,1],[24,64,2],[28,61,1],[30,64,1]]
+    ];
+    return true;
+  }
+  impulse(sec, decay){
+    const rate = this.ctx.sampleRate, len = Math.floor(rate * sec);
+    const buf = this.ctx.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+  f(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  start(){
+    if (!this.ctx && !this.init()) return;
+    const ctx = this.ctx;
+    if (ctx.state === 'suspended') ctx.resume();
+    this.playing = true;
+    const now = ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(this.master.gain.value, now);
+    this.master.gain.linearRampToValueAtTime(0.32, now + 3);
+    if (!this.timer) {
+      this.next = ctx.currentTime + 0.15;
+      this.timer = setInterval(() => this.schedule(), 90);
+    }
+  }
+  stop(){
+    if (!this.ctx) return;
+    this.playing = false;
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(this.master.gain.value, now);
+    this.master.gain.linearRampToValueAtTime(0, now + 0.8);
+    setTimeout(() => {
+      if (!this.playing) { clearInterval(this.timer); this.timer = null; this.ctx.suspend(); }
+    }, 1000);
+  }
+  schedule(){
+    while (this.next < this.ctx.currentTime + 0.6) {
+      this.playStep(this.step, this.next);
+      this.next += this.eighth;
+      this.step++;
+    }
+  }
+  playStep(step, t){
+    const s = step % 32, cycle = Math.floor(step / 32);
+    const ch = this.chords[Math.floor(s / 8)], e = s % 8;
+    if (e === 0) {
+      this.pad(ch.pad, t, this.beat * 4);
+      this.bass(ch.bass, t, this.beat * 4);
+    }
+    const pattern = [0,1,2,3,2,1,3,1];
+    const light = cycle % 4 === 0;      // first cycle: arpeggio is sparser
+    if (!(light && e % 2 === 1) && Math.random() < 0.9) {
+      this.pluck(ch.arp[pattern[e]], t, e === 0 ? 0.075 : 0.05);
+    }
+    if (cycle % 2 === 1) {
+      const phrase = this.phrases[Math.floor(cycle / 2) % 2];
+      for (const [at, note, beats] of phrase) if (at === s) this.lead(note, t, beats * this.beat);
+    }
+  }
+  env(g, t, peak, a, hold, r){
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + a);
+    g.gain.setValueAtTime(peak, t + a + hold);
+    g.gain.linearRampToValueAtTime(0, t + a + hold + r);
+  }
+  pad(notes, t, d){
+    const ctx = this.ctx;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 950; lp.connect(this.bus);
+    notes.forEach(n => {
+      [[ 'sine', 0 ], [ 'triangle', 5 ]].forEach(([type, cents]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = this.f(n); o.detune.value = cents;
+        this.env(g, t, type === 'sine' ? 0.03 : 0.018, 1.6, Math.max(0, d - 1.6), 1.8);
+        o.connect(g).connect(lp); o.start(t); o.stop(t + d + 2);
+      });
+    });
+  }
+  bass(n, t, d){
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.value = this.f(n);
+    this.env(g, t, 0.09, 0.4, Math.max(0, d - 0.8), 1.2);
+    o.connect(g).connect(this.bus); o.start(t); o.stop(t + d + 1.5);
+  }
+  pluck(n, t, v){
+    const ctx = this.ctx, fr = this.f(n);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + 2.2);
+    g.connect(this.bus);
+    [[fr, 'sine', 1], [fr * 2, 'sine', 0.28], [fr * 3.01, 'sine', 0.08]].forEach(([freq, type, amp]) => {
+      const o = ctx.createOscillator(), a = ctx.createGain();
+      o.type = type; o.frequency.value = freq; a.gain.value = amp;
+      o.connect(a).connect(g); o.start(t); o.stop(t + 2.3);
+    });
+  }
+  lead(n, t, d){
+    const ctx = this.ctx, fr = this.f(n);
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+    o.type = 'sine'; o2.type = 'triangle';
+    o.frequency.value = fr; o2.frequency.value = fr; g2.gain.value = 0.25;
+    const lfo = ctx.createOscillator(), depth = ctx.createGain();
+    lfo.frequency.value = 5; depth.gain.setValueAtTime(0, t); depth.gain.linearRampToValueAtTime(fr * 0.005, t + 0.5);
+    lfo.connect(depth); depth.connect(o.frequency); depth.connect(o2.frequency);
+    this.env(g, t, 0.06, 0.12, Math.max(0, d - 0.12), 0.6);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(lp).connect(this.bus);
+    [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + d + 0.8); });
+  }
+}
+
+const music = {
+  synth: new SoftMusic(),
+  file: MUSIC_FILE ? Object.assign(new Audio(MUSIC_FILE), { loop: true, volume: 0.55 }) : null,
+  usingFile: false,
+  on: false,
+  start(){
+    this.on = true;
+    if (this.file) {
+      this.file.play().then(() => { this.usingFile = true; })
+        .catch(() => { this.usingFile = false; this.synth.start(); });
+    } else this.synth.start();
+    ui(true);
+  },
+  stop(){
+    this.on = false;
+    if (this.usingFile) this.file.pause(); else this.synth.stop();
+    ui(false);
+  }
+};
+const musicBtn = document.getElementById('music');
+function ui(on){
+  musicBtn.classList.toggle('playing', on);
+  musicBtn.setAttribute('aria-pressed', String(on));
+  musicBtn.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on');
+  document.getElementById('musicLabel').textContent = on ? 'Music on' : 'Music off';
+}
+musicBtn.addEventListener('click', () => music.on ? music.stop() : music.start());
+let resumeOnShow = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && music.on) { resumeOnShow = true; music.stop(); }
+  else if (!document.hidden && resumeOnShow) { resumeOnShow = false; music.start(); }
+});
+
+/* =========================================================
+   PETALS & GOLD DUST
+   ========================================================= */
+const fx = (() => {
+  const cv = document.getElementById('fx'), c = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, dpr, parts = [], running = false, dustUntil = 0;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+  };
+  resize(); addEventListener('resize', resize);
+  const colors = ['#b9747c', '#cf9ea3', '#9c5a62', '#d8cbb0', '#c2a964'];
+  const petal = (burst) => ({
+    kind: 'petal',
+    x: Math.random() * W, y: burst ? -Math.random() * H * 0.6 : -20 * dpr,
+    vy: (0.8 + Math.random() * 1.4) * dpr, vx: (Math.random() - 0.5) * 0.6 * dpr,
+    r: (5 + Math.random() * 6) * dpr, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.05,
+    sway: Math.random() * 6.28, col: colors[(Math.random() * colors.length) | 0], life: 1
+  });
+  const dust = () => ({
+    kind: 'dust', x: Math.random() * W, y: H + 10,
+    vy: -(0.25 + Math.random() * 0.5) * dpr, vx: (Math.random() - 0.5) * 0.25 * dpr,
+    r: (0.7 + Math.random() * 1.1) * dpr, a: 0, max: 0.12 + Math.random() * 0.2, sway: Math.random() * 6.28
+  });
+  const frame = () => {
+    c.clearRect(0, 0, W, H);
+    if (Date.now() < dustUntil && Math.random() < 0.035) parts.push(dust());
+    parts = parts.filter(p => p.y < H + 40 && p.y > -H && (p.kind === 'petal' || p.a >= 0));
+    for (const p of parts) {
+      p.sway += 0.02;
+      p.x += p.vx + Math.sin(p.sway) * 0.4 * dpr;
+      p.y += p.vy;
+      if (p.kind === 'petal') {
+        p.rot += p.vr;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(1, Math.abs(Math.sin(p.sway * 1.3)) * 0.6 + 0.4);
+        c.fillStyle = p.col; c.globalAlpha = 0.55;
+        c.beginPath(); c.moveTo(0, -p.r);
+        c.bezierCurveTo(p.r, -p.r * 0.6, p.r * 0.7, p.r * 0.8, 0, p.r);
+        c.bezierCurveTo(-p.r * 0.7, p.r * 0.8, -p.r, -p.r * 0.6, 0, -p.r);
+        c.fill(); c.restore();
+      } else {
+        p.a = Math.min(p.max, p.a + 0.01);
+        if (p.y < H * 0.25) p.a -= 0.02;
+        c.globalAlpha = Math.max(0, p.a);
+        const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0, '#e6cf8f'); g.addColorStop(1, 'rgba(214,178,94,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r * 4, 0, 6.28); c.fill();
+        c.globalAlpha = 1;
+      }
+    }
+    if (parts.length || Date.now() < dustUntil) requestAnimationFrame(frame); else running = false;
+  };
+  const go = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  return {
+    burst(){
+      if (reduce) return;
+      for (let i = 0; i < 60; i++) parts.push(petal(true));
+      dustUntil = Date.now() + 1000 * 60 * 60 * 6; // gentle gold dust keeps floating
+      go();
+    }
+  };
+})();
+
+/* =========================================================
+   OPEN THE ENVELOPE
+   ========================================================= */
+const intro = document.getElementById('intro');
+const envelope = document.getElementById('envelope');
+const seal = document.getElementById('seal');
+let opened = false;
+function openInvite(){
+  if (opened) return; opened = true;
+  music.start();                      // starts inside the tap, so browsers allow sound
+  musicBtn.classList.add('show');
+  envelope.classList.add('open');
+  setTimeout(() => { fx.burst(); }, 1500);
+  setTimeout(() => {
+    intro.classList.add('gone');
+    document.getElementById('fx').classList.add('behind');   // petals fall behind the text
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+  }, 2700);
+}
+seal.addEventListener('click', openInvite);
+envelope.addEventListener('click', openInvite);
+
+document.getElementById('replay').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  envelope.classList.remove('open');
+  intro.classList.remove('gone');
+  document.getElementById('fx').classList.remove('behind');
+  document.body.classList.add('locked');
+  opened = false;
+});
+</script>
+</body>
+</html>
