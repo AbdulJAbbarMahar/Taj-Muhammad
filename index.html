@@ -230,10 +230,10 @@
   .names-caps{font-family:var(--caps);letter-spacing:.24em;font-size:1rem;color:var(--ivory);margin-top:1rem}
   .foot-date{font-style:italic;color:var(--ivory-2);margin-top:.2rem}
 
-  .song{width:min(92vw,460px);margin:3rem auto 0;padding:1.2rem 1rem 1rem;border:1px solid rgba(214,178,94,.35);border-radius:12px;background:rgba(46,8,20,.5)}
-  .song-credit{font-style:italic;color:var(--ivory-2);margin:.3rem 0 .8rem}
+  .song-credit{font-style:italic;font-size:.85rem;color:var(--ivory-2);opacity:.6;margin-top:2.4rem}
   .song-credit a{color:var(--gold-light)}
-  .song iframe{display:block;width:100%;height:166px;border:0;border-radius:6px}
+  /* the player is kept on the page (so it can play) but not visible */
+  .sc-hidden{position:fixed;left:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;z-index:-1}
 
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
   #fx.behind{z-index:0}
@@ -444,14 +444,12 @@
       <div class="foot-date">Saturday, 26 December 2026</div>
       <div class="btn-row" style="margin-top:1.6rem"><button class="btn outline" id="replay">Replay ↺</button></div>
     </div>
-    <div class="song">
-      <div class="kicker">Music</div>
-      <p class="song-credit">Afreen Afreen · instrumental cover by
-        <a href="https://soundcloud.com/harissheikhmusic/afreen-afreen-nfak-coke-studio-instrumental-cover-by-haris-sheikh" target="_blank" rel="noopener">Haris Sheikh</a></p>
-      <iframe id="sc" title="Afreen Afreen instrumental cover by Haris Sheikh on SoundCloud" allow="autoplay; encrypted-media" scrolling="no" frameborder="no"
-        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F283482700&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_reposts=false&hide_related=true&buying=false&sharing=false&download=false&color=%23d6b25e"></iframe>
-    </div>
+    <p class="song-credit">Music: Afreen Afreen, instrumental cover by
+      <a href="https://soundcloud.com/harissheikhmusic/afreen-afreen-nfak-coke-studio-instrumental-cover-by-haris-sheikh" target="_blank" rel="noopener">Haris Sheikh</a></p>
   </footer>
+  <!-- Hidden SoundCloud player: only plays the background music -->
+  <iframe id="sc" class="sc-hidden" title="Background music" aria-hidden="true" tabindex="-1" allow="autoplay; encrypted-media" scrolling="no" frameborder="no"
+    src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F283482700&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_reposts=false&hide_related=true&show_teaser=false&buying=false&sharing=false&download=false"></iframe>
 </main>
 
 <script>
@@ -542,6 +540,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* =========================================================
    MUSIC: Afreen Afreen (instrumental) from SoundCloud only
    ========================================================= */
+const TRACK_ID = 283482700;   // Afreen Afreen (instrumental) by Haris Sheikh
+const TRACK_URL = 'https://api.soundcloud.com/tracks/' + TRACK_ID;
 const music = {
   sc: null,          // SoundCloud widget
   ready: false,
@@ -553,9 +553,20 @@ const music = {
     this.sc = SC.Widget(frame);
     const E = SC.Widget.Events;
     this.sc.bind(E.READY, () => { this.ready = true; this.sc.setVolume(70); if (this.on) this.sc.play(); });
-    this.sc.bind(E.PLAY, () => { if (!this.on) { this.on = true; ui(true); } });          // play pressed on the player itself
-    this.sc.bind(E.PAUSE, () => { if (this.on && !this.pausing) { this.on = false; ui(false); } this.pausing = false; });
-    this.sc.bind(E.FINISH, () => { this.sc.seekTo(0); this.sc.play(); });               // loop the song
+    this.sc.bind(E.PLAY, () => {
+      // Guard: if SoundCloud ever moves to a different track, go straight back to Afreen Afreen
+      this.sc.getCurrentSound(s => { if (s && s.id !== TRACK_ID) this.reload(); });
+    });
+    this.sc.bind(E.PAUSE, () => {
+      // Paused by itself (not by our Sound button) while sound should be on: keep it going
+      if (this.on && !this.pausing) setTimeout(() => { if (this.on) this.sc.play(); }, 300);
+      this.pausing = false;
+    });
+    this.sc.bind(E.FINISH, () => { this.sc.seekTo(0); if (this.on) this.sc.play(); });  // loop the same song
+  },
+  reload(){
+    this.ready = false;
+    this.sc.load(TRACK_URL, { auto_play: this.on, hide_related: true, show_comments: false, show_user: false, show_reposts: false, visual: false, show_teaser: false });
   },
   start(){
     this.on = true; ui(true);
