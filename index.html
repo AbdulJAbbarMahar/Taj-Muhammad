@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nikkah · Taj Muhammad Mahar</title>
-<meta name="description" content="Nikkah ceremony of Taj Muhammad Mahar · Saturday, 26 December 2026 · 4:00 PM · Monarch, Hala Naka, Hyderabad">
+<meta name="description" content="Nikkah ceremony of Taj Muhammad Mahar · Saturday, 26 December 2026 · 5:00 PM · Monarch, Hala Naka, Hyderabad">
 <meta property="og:title" content="Nikkah · Taj Muhammad Mahar">
-<meta property="og:description" content="Saturday, 26 December 2026 · 4:00 PM · Monarch, Hala Naka, Hyderabad">
+<meta property="og:description" content="Saturday, 26 December 2026 · 5:00 PM · Monarch, Hala Naka, Hyderabad">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2e0814">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,6 +265,23 @@
   .btn.outline::before{animation-delay:1s}
   .btn.outline{animation-delay:1s}
   @media (prefers-reduced-motion:reduce){.btn,.btn::before{animation:none}}
+  /* the Nikkah time, highlighted as a glowing gold chip */
+  .time-hl{display:inline-block;position:relative;overflow:hidden;isolation:isolate;white-space:nowrap;
+    padding:.28em .95em .3em;border-radius:999px;border:1px solid #f6e3a6;
+    background:linear-gradient(135deg,#f6e3a6 0%,#e2c272 30%,#c99a3f 62%,#a77b2c 100%);
+    color:var(--wine-900);font-family:var(--caps);font-style:normal;font-weight:700;letter-spacing:.12em;line-height:1.2;
+    animation:timeGlow 3.5s ease-in-out infinite}
+  .time-hl::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;z-index:-1;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,250,225,.9),transparent);transform:skewX(-20deg);
+    animation:btnShine 5s ease-in-out infinite}
+  @keyframes timeGlow{
+    0%,100%{box-shadow:0 0 0 0 rgba(241,210,130,.0),0 6px 14px -6px rgba(0,0,0,.6)}
+    50%{box-shadow:0 0 0 5px rgba(241,210,130,.12),0 0 22px rgba(241,210,130,.55),0 6px 14px -6px rgba(0,0,0,.6)}}
+  .time-row{margin-top:.75rem}
+  .time-row .time-hl{font-size:clamp(1rem,4.4vw,1.2rem)}
+  .details .value .time-hl{font-size:1.05rem;margin-top:.2rem}
+  .when .time-hl{font-size:1.1em;margin-left:.15em}
+  @media (prefers-reduced-motion:reduce){.time-hl,.time-hl::before{animation:none}}
   .btn svg{width:15px;height:15px}
   .btn-col{display:flex;flex-direction:column;gap:.6rem;align-items:stretch}
   .btn-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
@@ -370,7 +387,8 @@
 
       <div class="ornament"><svg viewBox="0 0 54 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 7h14M38 7h14"/><path d="M16 7c3-5 8-5 11 0c3 5 8 5 11 0"/><path d="M16 7c3 5 8 5 11 0c3-5 8-5 11 0"/><circle cx="27" cy="7" r="1.6" fill="currentColor"/></svg></div>
       <div class="date-line">Saturday, 26 December 2026</div>
-      <div class="venue-line">Monarch, Hala Naka, Hyderabad · 4:00 PM</div>
+      <div class="venue-line">Monarch, Hala Naka, Hyderabad</div>
+      <div class="time-row"><span class="time-hl">5:00 PM</span></div>
       <span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>
     </div>
     <a class="scroll-cue" href="#verse">Your invitation<b>↓</b></a>
@@ -404,7 +422,7 @@
             <svg class="leaf bl" viewBox="0 0 30 30" fill="currentColor"><path d="M2 2c10 0 16 4 18 12c-8 0-14-3-18-12z" opacity=".9"/><path d="M2 2c0 10 4 16 12 18c0-8-3-14-12-18z" opacity=".6"/></svg>
             <svg class="leaf br" viewBox="0 0 30 30" fill="currentColor"><path d="M2 2c10 0 16 4 18 12c-8 0-14-3-18-12z" opacity=".9"/><path d="M2 2c0 10 4 16 12 18c0-8-3-14-12-18z" opacity=".6"/></svg>
             <div class="fn-num">01 · The Sacred Union</div>
-            <div class="photo-arch"><img src="nikkah-couple.png?v=3" alt="A bride in red and the groom in a sherwani, seen from behind in a decorated hall" width="900" height="1350"></div>
+            <div class="photo-arch"><img src="nikkah-couple.jpg?v=3" alt="A bride in red and the groom in a sherwani, seen from behind in a decorated hall" width="900" height="1350"></div>
             <div class="urdu">نکاح</div>
             <div class="script gold-text fn-name">Nikkah</div>
             <div class="fn-date">Saturday · 26 December</div>
@@ -421,7 +439,7 @@
             <div class="fn-sub">The Sacred Union</div>
             <div class="details">
               <div><div class="label">Date</div><div class="value">Saturday, 26 December 2026</div></div>
-              <div><div class="label">Time</div><div class="value">4:00 PM</div></div>
+              <div><div class="label">Time</div><div class="value"><span class="time-hl">5:00 PM</span></div></div>
               <div><div class="label">Venue</div><div class="value">Monarch<small>Hala Naka, Hyderabad</small></div></div>
             </div>
             <p class="msg">Two families become one, with duas and love.</p>
@@ -477,7 +495,8 @@
         <div class="box"><div class="num" id="cd-s">00</div><div class="unit">Seconds</div></div>
       </div>
       <div class="count-done gold-text" id="countDone" hidden>Nikkah Mubarak!</div>
-      <div class="when">Saturday, 26 December 2026 · 4:00 PM</div>
+      <div class="when">Saturday, 26 December 2026</div>
+      <div class="time-row"><span class="time-hl">5:00 PM</span></div>
     </div>
   </section>
 
@@ -519,8 +538,8 @@
    ========================================================= */
 const EVENT = {
   title: 'Nikkah of Taj Muhammad Mahar',
-  startUTC: Date.UTC(2026, 11, 26, 11, 0, 0),   // 26 Dec 2026, 4:00 PM Pakistan time
-  endUTC:   Date.UTC(2026, 11, 26, 14, 0, 0),
+  startUTC: Date.UTC(2026, 11, 26, 12, 0, 0),   // 26 Dec 2026, 5:00 PM Pakistan time
+  endUTC:   Date.UTC(2026, 11, 26, 15, 0, 0),
   venue: 'Monarch, Hala Naka, Hyderabad',
   lat: 25.445611,
   lng: 68.383889
