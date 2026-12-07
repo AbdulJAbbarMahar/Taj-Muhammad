@@ -467,7 +467,7 @@ const EVENT = {
   lng: 68.383889
 };
 // Song: "Afreen Afreen" instrumental cover by Haris Sheikh, streamed by SoundCloud's own player
-// (the player sits at the bottom of the page). If a phone blocks it, a soft built-in tune plays instead.
+// (the player sits at the bottom of the page). This is the only music on the card.
 
 /* ---------- Links ---------- */
 (function(){
@@ -540,140 +540,36 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 
 /* =========================================================
-   MUSIC — plays music.mp3; falls back to a soft instrumental
+   MUSIC: Afreen Afreen (instrumental) from SoundCloud only
    ========================================================= */
-class SoftMusic {
-  constructor(){ this.ctx = null; this.timer = null; this.playing = false; this.step = 0; }
-  init(){
-    if (this.ctx) return true;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    const ctx = this.ctx = new AC();
-    this.master = ctx.createGain(); this.master.gain.value = 0;
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
-    this.master.connect(comp).connect(ctx.destination);
-    this.bus = ctx.createGain();
-    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 5200;
-    this.bus.connect(tone);
-    const dry = ctx.createGain(); dry.gain.value = 0.7;
-    const wet = ctx.createGain(); wet.gain.value = 0.6;
-    const verb = ctx.createConvolver(); verb.buffer = this.impulse(3.4, 2.6);
-    tone.connect(dry).connect(this.master);
-    tone.connect(verb).connect(wet).connect(this.master);
-    this.beat = 0.82; this.eighth = this.beat / 2;
-    const C = (bass, pad, arp) => ({ bass, pad, arp });
-    this.chords = [ C(50,[62,66,69,73],[74,78,81,76]), C(47,[59,62,66,69],[71,74,78,81]), C(43,[55,59,62,66],[67,71,74,79]), C(45,[57,61,64,71],[69,73,76,81]) ];
-    this.phrases = [
-      [[0,69,1.5],[3,66,.5],[4,64,1],[6,62,1],[8,66,1.5],[11,62,.5],[12,59,2],[16,62,1],[18,64,1],[20,66,1],[22,67,1],[24,64,3]],
-      [[0,66,1],[2,69,1],[4,74,1.5],[7,71,.5],[8,69,1.5],[11,66,.5],[12,62,2],[16,71,1],[18,69,1],[20,66,1],[22,62,1],[24,64,2],[28,61,1],[30,64,1]]
-    ];
-    return true;
-  }
-  impulse(sec, decay){
-    const rate = this.ctx.sampleRate, len = Math.floor(rate * sec), buf = this.ctx.createBuffer(2, len, rate);
-    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
-    return buf;
-  }
-  f(m){ return 440 * Math.pow(2, (m - 69) / 12); }
-  prime(){ if (this.init() && this.ctx.state === 'suspended') this.ctx.resume(); }
-  start(){
-    if (!this.init()) return;
-    const ctx = this.ctx; if (ctx.state === 'suspended') ctx.resume();
-    this.playing = true;
-    const now = ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now); this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(0.32, now + 3);
-    if (!this.timer) { this.next = ctx.currentTime + 0.15; this.timer = setInterval(() => this.schedule(), 90); }
-  }
-  stop(){
-    if (!this.ctx) return;
-    this.playing = false;
-    const now = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now); this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(0, now + 0.8);
-    setTimeout(() => { if (!this.playing) { clearInterval(this.timer); this.timer = null; this.ctx.suspend(); } }, 1000);
-  }
-  schedule(){ while (this.next < this.ctx.currentTime + 0.6) { this.playStep(this.step, this.next); this.next += this.eighth; this.step++; } }
-  playStep(step, t){
-    const s = step % 32, cycle = Math.floor(step / 32), ch = this.chords[Math.floor(s / 8)], e = s % 8;
-    if (e === 0) { this.pad(ch.pad, t, this.beat * 4); this.bass(ch.bass, t, this.beat * 4); }
-    const pattern = [0,1,2,3,2,1,3,1];
-    if (!(cycle % 4 === 0 && e % 2 === 1) && Math.random() < 0.9) this.pluck(ch.arp[pattern[e]], t, e === 0 ? 0.075 : 0.05);
-    if (cycle % 2 === 1) for (const [at, note, beats] of this.phrases[Math.floor(cycle / 2) % 2]) if (at === s) this.lead(note, t, beats * this.beat);
-  }
-  env(g, t, peak, a, hold, r){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.linearRampToValueAtTime(0, t + a + hold + r); }
-  pad(notes, t, d){
-    const ctx = this.ctx, lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 950; lp.connect(this.bus);
-    notes.forEach(n => [['sine',0],['triangle',5]].forEach(([type, cents]) => {
-      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = this.f(n); o.detune.value = cents;
-      this.env(g, t, type === 'sine' ? 0.03 : 0.018, 1.6, Math.max(0, d - 1.6), 1.8); o.connect(g).connect(lp); o.start(t); o.stop(t + d + 2);
-    }));
-  }
-  bass(n, t, d){ const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = 'sine'; o.frequency.value = this.f(n); this.env(g, t, 0.09, 0.4, Math.max(0, d - 0.8), 1.2); o.connect(g).connect(this.bus); o.start(t); o.stop(t + d + 1.5); }
-  pluck(n, t, v){
-    const ctx = this.ctx, fr = this.f(n), g = ctx.createGain();
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0004, t + 2.2); g.connect(this.bus);
-    [[fr,1],[fr*2,0.28],[fr*3.01,0.08]].forEach(([freq, amp]) => { const o = ctx.createOscillator(), a = ctx.createGain(); o.frequency.value = freq; a.gain.value = amp; o.connect(a).connect(g); o.start(t); o.stop(t + 2.3); });
-  }
-  lead(n, t, d){
-    const ctx = this.ctx, fr = this.f(n), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
-    o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = fr; o2.frequency.value = fr; g2.gain.value = 0.25;
-    const lfo = ctx.createOscillator(), depth = ctx.createGain(); lfo.frequency.value = 5;
-    depth.gain.setValueAtTime(0, t); depth.gain.linearRampToValueAtTime(fr * 0.005, t + 0.5);
-    lfo.connect(depth); depth.connect(o.frequency); depth.connect(o2.frequency);
-    this.env(g, t, 0.06, 0.12, Math.max(0, d - 0.12), 0.6);
-    o.connect(g); o2.connect(g2).connect(g); g.connect(lp).connect(this.bus);
-    [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + d + 0.8); });
-  }
-}
-
 const music = {
-  synth: new SoftMusic(),
-  sc: null,            // SoundCloud widget
-  scReady: false,
-  scWorks: true,       // becomes false if SoundCloud can't play here
-  usingSC: false,
+  sc: null,          // SoundCloud widget
+  ready: false,
   on: false,
-  waitTimer: null,
+  pausing: false,
   setup(){
     const frame = document.getElementById('sc');
-    if (!window.SC || !frame) { this.scWorks = false; return; }
+    if (!window.SC || !frame) return;
     this.sc = SC.Widget(frame);
     const E = SC.Widget.Events;
-    this.sc.bind(E.READY, () => { this.scReady = true; this.sc.setVolume(70); if (this.on && !this.usingSC) this.playSC(); });
-    this.sc.bind(E.PLAY, () => {
-      clearTimeout(this.waitTimer);
-      this.usingSC = true;
-      if (!this.on) { this.on = true; ui(true); }   // a guest pressed play on the player itself
-      this.synth.stop();
-    });
-    this.sc.bind(E.PAUSE, () => { if (this.usingSC && this.on && !this.pausing) { this.on = false; ui(false); } this.pausing = false; });
-    this.sc.bind(E.FINISH, () => { this.sc.seekTo(0); this.sc.play(); });   // loop the song
-  },
-  playSC(){
-    this.sc.play();
-    clearTimeout(this.waitTimer);
-    // If SoundCloud hasn't started within 4 s (blocked or offline), use the soft tune instead
-    this.waitTimer = setTimeout(() => { if (this.on && !this.usingSC) { this.scWorks = false; this.synth.start(); } }, 4000);
+    this.sc.bind(E.READY, () => { this.ready = true; this.sc.setVolume(70); if (this.on) this.sc.play(); });
+    this.sc.bind(E.PLAY, () => { if (!this.on) { this.on = true; ui(true); } });          // play pressed on the player itself
+    this.sc.bind(E.PAUSE, () => { if (this.on && !this.pausing) { this.on = false; ui(false); } this.pausing = false; });
+    this.sc.bind(E.FINISH, () => { this.sc.seekTo(0); this.sc.play(); });               // loop the song
   },
   start(){
     this.on = true; ui(true);
-    this.synth.prime();                       // unlock audio inside the tap
-    if (this.scWorks && this.sc) { if (this.scReady) this.playSC(); /* else READY handler plays it */ }
-    else this.synth.start();
+    if (this.sc && this.ready) this.sc.play();   // if still loading, READY starts it
   },
   stop(){
-    this.on = false; ui(false); clearTimeout(this.waitTimer);
-    if (this.usingSC && this.sc) { this.pausing = true; this.sc.pause(); this.usingSC = false; }
-    this.synth.stop();
+    this.on = false; ui(false);
+    if (this.sc && this.ready) { this.pausing = true; this.sc.pause(); }
   }
 };
 (function loadSoundCloud(){
   const s = document.createElement('script');
   s.src = 'https://w.soundcloud.com/player/api.js';
   s.onload = () => music.setup();
-  s.onerror = () => { music.scWorks = false; };
   document.head.appendChild(s);
 })();
 const musicBtn = document.getElementById('music');
