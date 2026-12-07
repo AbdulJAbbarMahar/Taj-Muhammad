@@ -230,10 +230,6 @@
   .names-caps{font-family:var(--caps);letter-spacing:.24em;font-size:1rem;color:var(--ivory);margin-top:1rem}
   .foot-date{font-style:italic;color:var(--ivory-2);margin-top:.2rem}
 
-  .song-credit{font-style:italic;font-size:.85rem;color:var(--ivory-2);opacity:.6;margin-top:2.4rem}
-  .song-credit a{color:var(--gold-light)}
-  /* the player is kept on the page (so it can play) but not visible */
-  .sc-hidden{position:fixed;left:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;z-index:-1}
 
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
   #fx.behind{z-index:0}
@@ -444,12 +440,9 @@
       <div class="foot-date">Saturday, 26 December 2026</div>
       <div class="btn-row" style="margin-top:1.6rem"><button class="btn outline" id="replay">Replay ↺</button></div>
     </div>
-    <p class="song-credit">Music: Afreen Afreen, instrumental cover by
-      <a href="https://soundcloud.com/harissheikhmusic/afreen-afreen-nfak-coke-studio-instrumental-cover-by-haris-sheikh" target="_blank" rel="noopener">Haris Sheikh</a></p>
   </footer>
-  <!-- Hidden SoundCloud player: only plays the background music -->
-  <iframe id="sc" class="sc-hidden" title="Background music" aria-hidden="true" tabindex="-1" allow="autoplay; encrypted-media" scrolling="no" frameborder="no"
-    src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F283482700&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_reposts=false&hide_related=true&show_teaser=false&buying=false&sharing=false&download=false"></iframe>
+  <!-- Background music (plays on loop, no player shown) -->
+  <audio id="bgm" src="afreen_instrumental.mp3" loop preload="auto"></audio>
 </main>
 
 <script>
@@ -464,8 +457,8 @@ const EVENT = {
   lat: 25.445611,
   lng: 68.383889
 };
-// Song: "Afreen Afreen" instrumental cover by Haris Sheikh, streamed by SoundCloud's own player
-// (the player sits at the bottom of the page). This is the only music on the card.
+// Music: afreen_instrumental.mp3 in the repo, played on loop. To change it, upload a new MP3
+// and change the file name in the <audio id="bgm"> tag near the bottom of the page.
 
 /* ---------- Links ---------- */
 (function(){
@@ -538,51 +531,22 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 
 /* =========================================================
-   MUSIC: Afreen Afreen (instrumental) from SoundCloud only
+   MUSIC: the MP3 in the repo, on loop — nothing else plays
    ========================================================= */
-const TRACK_ID = 283482700;   // Afreen Afreen (instrumental) by Haris Sheikh
-const TRACK_URL = 'https://api.soundcloud.com/tracks/' + TRACK_ID;
+const bgm = document.getElementById('bgm');
+bgm.volume = 0.8;
 const music = {
-  sc: null,          // SoundCloud widget
-  ready: false,
   on: false,
-  pausing: false,
-  setup(){
-    const frame = document.getElementById('sc');
-    if (!window.SC || !frame) return;
-    this.sc = SC.Widget(frame);
-    const E = SC.Widget.Events;
-    this.sc.bind(E.READY, () => { this.ready = true; this.sc.setVolume(70); if (this.on) this.sc.play(); });
-    this.sc.bind(E.PLAY, () => {
-      // Guard: if SoundCloud ever moves to a different track, go straight back to Afreen Afreen
-      this.sc.getCurrentSound(s => { if (s && s.id !== TRACK_ID) this.reload(); });
-    });
-    this.sc.bind(E.PAUSE, () => {
-      // Paused by itself (not by our Sound button) while sound should be on: keep it going
-      if (this.on && !this.pausing) setTimeout(() => { if (this.on) this.sc.play(); }, 300);
-      this.pausing = false;
-    });
-    this.sc.bind(E.FINISH, () => { this.sc.seekTo(0); if (this.on) this.sc.play(); });  // loop the same song
-  },
-  reload(){
-    this.ready = false;
-    this.sc.load(TRACK_URL, { auto_play: this.on, hide_related: true, show_comments: false, show_user: false, show_reposts: false, visual: false, show_teaser: false });
-  },
   start(){
     this.on = true; ui(true);
-    if (this.sc && this.ready) this.sc.play();   // if still loading, READY starts it
+    const p = bgm.play();
+    // If a phone blocks it, show "Sound off" so the guest can tap the button to start it
+    if (p && p.catch) p.catch(() => { this.on = false; ui(false); });
   },
-  stop(){
-    this.on = false; ui(false);
-    if (this.sc && this.ready) { this.pausing = true; this.sc.pause(); }
-  }
+  stop(){ this.on = false; ui(false); bgm.pause(); }
 };
-(function loadSoundCloud(){
-  const s = document.createElement('script');
-  s.src = 'https://w.soundcloud.com/player/api.js';
-  s.onload = () => music.setup();
-  document.head.appendChild(s);
-})();
+// Extra safety: if the loop ever stops on its own while sound is on, start again from the beginning
+bgm.addEventListener('ended', () => { if (music.on) { bgm.currentTime = 0; bgm.play(); } });
 const musicBtn = document.getElementById('music');
 function ui(on){
   musicBtn.classList.toggle('playing', on);
