@@ -230,6 +230,11 @@
   .names-caps{font-family:var(--caps);letter-spacing:.24em;font-size:1rem;color:var(--ivory);margin-top:1rem}
   .foot-date{font-style:italic;color:var(--ivory-2);margin-top:.2rem}
 
+  .song{width:min(92vw,460px);margin:3rem auto 0;padding:1.2rem 1rem 1rem;border:1px solid rgba(214,178,94,.35);border-radius:12px;background:rgba(46,8,20,.5)}
+  .song-credit{font-style:italic;color:var(--ivory-2);margin:.3rem 0 .8rem}
+  .song-credit a{color:var(--gold-light)}
+  .song iframe{display:block;width:100%;height:166px;border:0;border-radius:6px}
+
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
   #fx.behind{z-index:0}
 
@@ -439,6 +444,13 @@
       <div class="foot-date">Saturday, 26 December 2026</div>
       <div class="btn-row" style="margin-top:1.6rem"><button class="btn outline" id="replay">Replay ↺</button></div>
     </div>
+    <div class="song">
+      <div class="kicker">Music</div>
+      <p class="song-credit">Afreen Afreen · instrumental cover by
+        <a href="https://soundcloud.com/harissheikhmusic/afreen-afreen-nfak-coke-studio-instrumental-cover-by-haris-sheikh" target="_blank" rel="noopener">Haris Sheikh</a></p>
+      <iframe id="sc" title="Afreen Afreen instrumental cover by Haris Sheikh on SoundCloud" allow="autoplay; encrypted-media" scrolling="no" frameborder="no"
+        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F283482700&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_reposts=false&hide_related=true&buying=false&sharing=false&download=false&color=%23d6b25e"></iframe>
+    </div>
   </footer>
 </main>
 
@@ -454,9 +466,8 @@ const EVENT = {
   lat: 25.445611,
   lng: 68.383889
 };
-// Song: upload an MP3 named music.mp3 next to this file.
-// If it is missing, a soft built-in instrumental plays instead.
-const MUSIC_FILE = 'music.mp3';
+// Song: "Afreen Afreen" instrumental cover by Haris Sheikh, streamed by SoundCloud's own player
+// (the player sits at the bottom of the page). If a phone blocks it, a soft built-in tune plays instead.
 
 /* ---------- Links ---------- */
 (function(){
@@ -619,21 +630,52 @@ class SoftMusic {
 
 const music = {
   synth: new SoftMusic(),
-  file: MUSIC_FILE ? Object.assign(new Audio(), { loop: true, preload: 'auto', volume: 0.7 }) : null,
-  fileOk: !!MUSIC_FILE,
-  usingFile: false,
+  sc: null,            // SoundCloud widget
+  scReady: false,
+  scWorks: true,       // becomes false if SoundCloud can't play here
+  usingSC: false,
   on: false,
+  waitTimer: null,
+  setup(){
+    const frame = document.getElementById('sc');
+    if (!window.SC || !frame) { this.scWorks = false; return; }
+    this.sc = SC.Widget(frame);
+    const E = SC.Widget.Events;
+    this.sc.bind(E.READY, () => { this.scReady = true; this.sc.setVolume(70); if (this.on && !this.usingSC) this.playSC(); });
+    this.sc.bind(E.PLAY, () => {
+      clearTimeout(this.waitTimer);
+      this.usingSC = true;
+      if (!this.on) { this.on = true; ui(true); }   // a guest pressed play on the player itself
+      this.synth.stop();
+    });
+    this.sc.bind(E.PAUSE, () => { if (this.usingSC && this.on && !this.pausing) { this.on = false; ui(false); } this.pausing = false; });
+    this.sc.bind(E.FINISH, () => { this.sc.seekTo(0); this.sc.play(); });   // loop the song
+  },
+  playSC(){
+    this.sc.play();
+    clearTimeout(this.waitTimer);
+    // If SoundCloud hasn't started within 4 s (blocked or offline), use the soft tune instead
+    this.waitTimer = setTimeout(() => { if (this.on && !this.usingSC) { this.scWorks = false; this.synth.start(); } }, 4000);
+  },
   start(){
     this.on = true; ui(true);
-    if (this.file && this.fileOk) {
-      if (!this.file.src) this.file.src = MUSIC_FILE;
-      this.synth.prime();   // unlock audio inside the tap, in case the song file is missing
-      this.file.play().then(() => { this.usingFile = true; })
-        .catch(() => { this.fileOk = false; this.usingFile = false; if (this.on) this.synth.start(); });
-    } else this.synth.start();
+    this.synth.prime();                       // unlock audio inside the tap
+    if (this.scWorks && this.sc) { if (this.scReady) this.playSC(); /* else READY handler plays it */ }
+    else this.synth.start();
   },
-  stop(){ this.on = false; ui(false); if (this.usingFile) this.file.pause(); else this.synth.stop(); }
+  stop(){
+    this.on = false; ui(false); clearTimeout(this.waitTimer);
+    if (this.usingSC && this.sc) { this.pausing = true; this.sc.pause(); this.usingSC = false; }
+    this.synth.stop();
+  }
 };
+(function loadSoundCloud(){
+  const s = document.createElement('script');
+  s.src = 'https://w.soundcloud.com/player/api.js';
+  s.onload = () => music.setup();
+  s.onerror = () => { music.scWorks = false; };
+  document.head.appendChild(s);
+})();
 const musicBtn = document.getElementById('music');
 function ui(on){
   musicBtn.classList.toggle('playing', on);
