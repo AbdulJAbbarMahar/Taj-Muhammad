@@ -48,12 +48,21 @@
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   a{color:inherit}
 
+  /* Big gold letters: rest in a darker antique gold, a bright band of light
+     sweeps across them from left to right, then the whole word glows and settles. */
   .gold-text{
-    background:linear-gradient(100deg,var(--gold-deep) 0%,var(--gold-light) 35%,var(--gold) 55%,var(--gold-light) 75%,var(--gold-deep) 100%);
-    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:shine 7s linear infinite;
+    background:linear-gradient(100deg,#8a6420 0%,#a57a2a 22%,#c79a3e 34%,#fff4c6 44%,#f6e2a2 49%,#c79a3e 58%,#a57a2a 74%,#8a6420 100%);
+    background-size:250% 100%;background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:goldSweep 6s ease-in-out infinite;
   }
-  @keyframes shine{to{background-position:200% center}}
+  @keyframes goldSweep{
+    0%  {background-position:100% 0;filter:brightness(.92) drop-shadow(0 0 0 rgba(255,226,140,0))}
+    55% {background-position:0 0;   filter:brightness(1)   drop-shadow(0 0 0 rgba(255,226,140,0))}
+    70% {background-position:0 0;   filter:brightness(1.3) drop-shadow(0 0 10px rgba(255,226,140,.45))}
+    100%{background-position:0 0;   filter:brightness(.92) drop-shadow(0 0 0 rgba(255,226,140,0))}
+  }
+  @media (prefers-reduced-motion:reduce){.gold-text{animation:none;background-position:40% 0}}
   .bismillah{font-family:var(--arabic);font-size:clamp(1.5rem,5.4vw,2rem);color:var(--gold-light);direction:rtl;line-height:1.6}
   .kicker{font-family:var(--caps);letter-spacing:.3em;font-size:clamp(.62rem,2.3vw,.78rem);text-transform:uppercase;color:var(--gold)}
   .script{font-family:var(--script);font-weight:400;line-height:1.08}
@@ -172,6 +181,9 @@
   .arch.in > *:nth-child(5){animation-delay:.35s}.arch.in > *:nth-child(6){animation-delay:.5s}.arch.in > *:nth-child(7){animation-delay:.65s}
   .arch.in > *:nth-child(8){animation-delay:.75s}.arch.in > *:nth-child(9){animation-delay:.85s}.arch.in > *:nth-child(10){animation-delay:.95s}
   .arch.in > *:nth-child(n+11){animation-delay:1.1s}
+  /* gold lines in the card: fade in, then keep the gold light sweep going */
+  .arch.in > .gold-text{animation-name:rise,goldSweep;animation-duration:1s,6s;animation-timing-function:ease,ease-in-out;
+    animation-iteration-count:1,infinite;animation-fill-mode:both,none}
   .hosts-small{font-family:var(--caps);font-size:.68rem;letter-spacing:.25em;color:var(--gold);margin-top:.9rem}
   .hosts{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,4.2vw,1.4rem);color:var(--ivory);margin-top:.15rem}
   .request{font-style:italic;font-size:clamp(1.05rem,3.8vw,1.2rem);color:var(--ivory-2);line-height:1.55;margin:.45rem 0 .2rem}
@@ -230,10 +242,22 @@
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.3rem;border-radius:999px;text-decoration:none;
     font-family:var(--caps);font-size:.72rem;font-weight:600;letter-spacing:.16em;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));color:var(--wine-900);
-    border:1px solid var(--gold-light);box-shadow:0 8px 18px -8px rgba(0,0,0,.7);transition:transform .2s}
+    background:linear-gradient(135deg,#f6e3a6 0%,#e2c272 30%,#c99a3f 62%,#a77b2c 100%);color:var(--wine-900);
+    border:1px solid #f6e3a6;transition:transform .2s;
+    position:relative;overflow:hidden;isolation:isolate;
+    animation:btnGlow 3.2s ease-in-out infinite}
+  /* a streak of light runs across every gold button */
+  .btn::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;z-index:-1;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,250,225,.85),transparent);transform:skewX(-20deg);
+    animation:btnShine 3.2s ease-in-out infinite}
+  @keyframes btnShine{0%,35%{left:-60%}75%,100%{left:120%}}
+  @keyframes btnGlow{
+    0%,100%{box-shadow:0 8px 18px -8px rgba(0,0,0,.7),0 0 0 rgba(241,210,130,0)}
+    60%{box-shadow:0 8px 18px -8px rgba(0,0,0,.7),0 0 18px rgba(241,210,130,.45)}}
   .btn:hover{transform:translateY(-2px)}
-  .btn.outline{background:rgba(46,8,20,.55);color:var(--gold-light);border-color:var(--gold)}
+  .btn.outline::before{animation-delay:.6s}
+  .btn.outline{animation-delay:.6s}
+  @media (prefers-reduced-motion:reduce){.btn,.btn::before{animation:none}}
   .btn svg{width:15px;height:15px}
   .btn-col{display:flex;flex-direction:column;gap:.6rem;align-items:stretch}
   .btn-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
@@ -588,30 +612,41 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
    ========================================================= */
 const bgm = document.getElementById('bgm');
 bgm.volume = 0.8;
-const music = {
-  on: false,
-  start(){
-    this.on = true; ui(true);
-    const p = bgm.play();
-    // If a phone blocks it, show "Sound off" so the guest can tap the button to start it
-    if (p && p.catch) p.catch(() => { this.on = false; ui(false); });
-  },
-  stop(){ this.on = false; ui(false); bgm.pause(); }
-};
-// Extra safety: if the loop ever stops on its own while sound is on, start again from the beginning
-bgm.addEventListener('ended', () => { if (music.on) { bgm.currentTime = 0; bgm.play(); } });
 const musicBtn = document.getElementById('music');
+// The button always shows what the audio is really doing (it listens to the audio itself)
 function ui(on){
   musicBtn.classList.toggle('playing', on);
   musicBtn.setAttribute('aria-pressed', String(on));
   musicBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
   document.getElementById('musicLabel').textContent = on ? 'Sound on' : 'Sound off';
 }
-musicBtn.addEventListener('click', () => music.on ? music.stop() : music.start());
+const music = {
+  wanted: false,                 // what the guest asked for
+  start(){
+    this.wanted = true;
+    // if the file failed or stalled (weak signal), fetch it again before playing
+    if (bgm.error || bgm.networkState === 3) bgm.load();
+    bgm.muted = false;
+    ui(true);
+    const p = bgm.play();
+    if (p && p.catch) p.catch(() => { this.wanted = false; ui(false); });   // phone blocked it: show "Sound off"
+  },
+  stop(){ this.wanted = false; bgm.pause(); ui(false); }
+};
+bgm.addEventListener('playing', () => ui(true));
+bgm.addEventListener('pause',   () => { if (!bgm.ended) ui(false); });
+// Extra safety: if the loop ever stops on its own while sound is wanted, start again from the beginning
+bgm.addEventListener('ended', () => { if (music.wanted) { bgm.currentTime = 0; bgm.play(); } });
+bgm.addEventListener('error', () => { if (music.wanted) setTimeout(() => music.start(), 1500); });
+musicBtn.addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  bgm.paused ? music.start() : music.stop();
+});
+// pause when the guest leaves the page, resume when they come back (only if sound was on)
 let resumeOnShow = false;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && music.on) { resumeOnShow = true; music.stop(); }
-  else if (!document.hidden && resumeOnShow) { resumeOnShow = false; music.start(); }
+  if (document.hidden) { if (!bgm.paused) { resumeOnShow = true; bgm.pause(); } }
+  else if (resumeOnShow) { resumeOnShow = false; music.start(); }
 });
 
 /* =========================================================
